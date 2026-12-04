@@ -43,8 +43,8 @@ The brightness is set through xfce4-power-manager, so that it knows the new leve
 it restores it after dimming the screen, and the brightness keys step from it.
 This needs the D-Bus methods proposed in
 [xfce4-power-manager!120](https://gitlab.xfce.org/xfce/xfce4-power-manager/-/merge_requests/120);
-the releases and the PPA carry a patched xfce4-power-manager for Xubuntu 26.04 and
-Debian 13. With a stock xfce4-power-manager (e.g. on 24.04 and Arch) the brightness
+the releases and the PPA carry a patched xfce4-power-manager for Xubuntu 26.04,
+24.04 and Debian 13. With a stock xfce4-power-manager (e.g. on Arch) the brightness
 is set through logind instead, and the power manager does not know about it. Right
 after login a rule waits up to a minute for xfce4-power-manager to start.
 

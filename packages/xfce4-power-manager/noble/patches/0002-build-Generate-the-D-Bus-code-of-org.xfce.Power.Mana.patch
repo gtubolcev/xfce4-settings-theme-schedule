@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Grigory Tuboltsev <gtubolcev@gmail.com>
+Date: Fri, 4 Dec 2026 16:39:02 +0100
+Subject: [PATCH 2/3] build: Generate the D-Bus code of org.xfce.Power.Manager
+
+The release tarball ships the code gdbus-codegen made from
+org.xfce.Power.Manager.xml and generates it again only in maintainer
+mode. The previous patch adds methods to the interface, so generate it
+in every build. Packaging only, not for upstream.
+---
+ src/Makefile.am | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/Makefile.am b/src/Makefile.am
+index 53eb46de..3140d4ca 100644
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -145,6 +145,10 @@ BUILT_SOURCES =					\
+ 	org.freedesktop.PowerManagement.Inhibit.c \
+ 	org.freedesktop.PowerManagement.Inhibit.h
+ 
++# the D-Bus interface is patched, so its code is generated in every build
++xfce-power-manager-dbus.c xfce-power-manager-dbus.h: $(srcdir)/org.xfce.Power.Manager.xml
++	gdbus-codegen --interface-prefix=org.xfce. --c-namespace=Xfpm --generate-c-code=xfce-power-manager-dbus $<
++
+ if MAINTAINER_MODE
+ 
+ xfpm-marshal.c: xfpm-marshal.list
+@@ -154,9 +158,6 @@ xfpm-marshal.c: xfpm-marshal.list
+ xfpm-marshal.h: xfpm-marshal.list
+ 	glib-genmarshal $< --prefix=_xfpm_marshal --header > $@
+ 
+-xfce-power-manager-dbus.c xfce-power-manager-dbus.h: $(srcdir)/org.xfce.Power.Manager.xml
+-	gdbus-codegen --interface-prefix=org.xfce. --c-namespace=Xfpm --generate-c-code=xfce-power-manager-dbus $<
+-
+ org.freedesktop.PowerManagement.c org.freedesktop.PowerManagement.h: $(srcdir)/org.freedesktop.PowerManagement.xml
+ 	gdbus-codegen --interface-prefix=org.freedesktop. --c-namespace=Xfpm --generate-c-code=org.freedesktop.PowerManagement $<
+ 

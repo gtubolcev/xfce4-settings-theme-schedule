@@ -177,7 +177,7 @@ jobs:
           | Distribution | Xfce | xfce4-settings files | xfce4-power-manager files |
           |---|---|---|---|
           | Xubuntu 26.04 (resolute) | 4.20 | `*_4.20.1-1ubuntu*` | `*_4.20.0-1build1+xfcepatches*` |
-          | Xubuntu 24.04 (noble), Linux Mint 22 | 4.18 | `*_4.18.4-*` | — |
+          | Xubuntu 24.04 (noble), Linux Mint 22 | 4.18 | `*_4.18.4-*` | `*_4.18.3-2build3+xfcepatches*` |
           | Debian 13 (trixie), MX Linux 25 | 4.20 | `*_4.20.1-1+xfcepatches*` (no `ubuntu` in the name) | `*_4.20.0-1+xfcepatches*` |
           | Arch Linux, Manjaro, EndeavourOS | 4.20 | `xfce4-settings-xfcepatches-*.pkg.tar.zst` | — |
 
